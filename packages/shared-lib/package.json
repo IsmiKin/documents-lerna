@@ -1,0 +1,7 @@
+{
+  "name": "@workspace/shared-lib",
+  "version": "1.0.0",
+  "description": "library to share logic and types between projects",
+  "main": "index.js",
+  "license": "MIT"
+}
