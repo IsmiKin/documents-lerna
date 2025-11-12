@@ -39,6 +39,9 @@
     "test.watch": "stencil test --spec --e2e --watchAll",
     "generate": "stencil generate"
   },
+  "dependencies": {
+    "@workspace/shared-lib": "file:../shared-lib"
+  },
   "devDependencies": {
     "@stencil/core": "^4.27.1",
     "@types/jest": "^29.5.14",
