@@ -33,7 +33,7 @@
   ],
   "scripts": {
     "build": "stencil build",
-    "build:watch": "nodemon --watch ./src/components/ --ext tsx,ts --exec \"stencil build\"",
+    "build:watch": "nodemon --watch ./src/components/ --ext tsx,ts,css --exec \"stencil build\"",
     "start": "stencil build --dev --watch --serve",
     "test": "stencil test --spec --e2e",
     "test.watch": "stencil test --spec --e2e --watchAll",

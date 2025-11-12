@@ -114,7 +114,6 @@ export class DocumentsList {
             <option value={SortBy.CreatedAt}>Created At</option>
           </select>
         </div>
-        {this.sortBy}
         <ul>
           {this.currentDocuments.map(doc => (
             <li key={doc.ID}>{doc.Title} | {doc.Version} | {doc.CreatedAt.toISOString()}</li>
