@@ -12,3 +12,12 @@ export const getNotificationsChannel = (): WebSocket => {
 
     return ws;
 };
+
+export const getCurrentNotificationsCardinal = (): number => {
+    const notifications = parseInt(localStorage.getItem('notifications') || '0');
+    return isNaN(notifications) ? 0 : notifications;
+}
+
+export const setCurrentNotificationsCardinal = (cardinal: number) => {
+    localStorage.setItem('notifications', cardinal.toString());
+}

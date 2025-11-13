@@ -27,6 +27,13 @@ export namespace Components {
          */
         "middle": string;
     }
+    interface NotificationCenter {
+        /**
+          * Number of notifications to display
+          * @default '0'
+         */
+        "notificationsCardinal": string;
+    }
 }
 declare global {
     interface HTMLDocumentsListElement extends Components.DocumentsList, HTMLStencilElement {
@@ -41,9 +48,16 @@ declare global {
         prototype: HTMLMyComponentElement;
         new (): HTMLMyComponentElement;
     };
+    interface HTMLNotificationCenterElement extends Components.NotificationCenter, HTMLStencilElement {
+    }
+    var HTMLNotificationCenterElement: {
+        prototype: HTMLNotificationCenterElement;
+        new (): HTMLNotificationCenterElement;
+    };
     interface HTMLElementTagNameMap {
         "documents-list": HTMLDocumentsListElement;
         "my-component": HTMLMyComponentElement;
+        "notification-center": HTMLNotificationCenterElement;
     }
 }
 declare namespace LocalJSX {
@@ -68,9 +82,17 @@ declare namespace LocalJSX {
          */
         "middle"?: string;
     }
+    interface NotificationCenter {
+        /**
+          * Number of notifications to display
+          * @default '0'
+         */
+        "notificationsCardinal"?: string;
+    }
     interface IntrinsicElements {
         "documents-list": DocumentsList;
         "my-component": MyComponent;
+        "notification-center": NotificationCenter;
     }
 }
 export { LocalJSX as JSX };
@@ -79,6 +101,7 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "documents-list": LocalJSX.DocumentsList & JSXBase.HTMLAttributes<HTMLDocumentsListElement>;
             "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "notification-center": LocalJSX.NotificationCenter & JSXBase.HTMLAttributes<HTMLNotificationCenterElement>;
         }
     }
 }

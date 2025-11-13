@@ -96,7 +96,6 @@ export class DocumentsList {
     this.currentDocuments.sort(getComparisonFn(this.sortBy));
   }
 
-
   render() {
     return (
       <Host>
