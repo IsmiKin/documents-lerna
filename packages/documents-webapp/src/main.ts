@@ -1,5 +1,6 @@
 import './style.css'
 import { setupCounter } from './counter.ts'
+import { getDocuments } from './services/documents/documents.service.ts';
 
 const mockData = {
     documents: [
@@ -73,6 +74,7 @@ const mockData = {
     ]
 };
 
+const documents = await getDocuments();
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <div>
@@ -96,6 +98,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 `
 
 const documentList = document.querySelector<HTMLButtonElement>('#docList');
-documentList!.setAttribute('documents', JSON.stringify(mockData.documents));
+console.log('Fetched documents:', documents);
+documentList!.setAttribute('documents', JSON.stringify(documents));
 
 setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
