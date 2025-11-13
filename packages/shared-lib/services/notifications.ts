@@ -1,7 +1,7 @@
 import { ServiceConfig } from '../types/Services';
 import { PROTOCOLS, ENTITIES } from '../constants/';
 
-export const fetchNotifications = (config: ServiceConfig = {
+export const getNotificationsWS = (config: ServiceConfig = {
     apiUrl: 'localhost',
     apiPort: '9090',
 }): WebSocket => {

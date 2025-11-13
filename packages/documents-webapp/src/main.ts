@@ -1,6 +1,7 @@
 import './style.css'
 import { setupCounter } from './counter.ts'
 import { getDocuments } from './services/documents/documents.service.ts';
+import { getNotificationsChannel } from './services/notifications/notifications.service.ts';
 
 const mockData = {
     documents: [
@@ -75,6 +76,7 @@ const mockData = {
 };
 
 const documents = await getDocuments();
+console.log('Fetched documents:', documents);
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <div>
@@ -97,8 +99,22 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </div>
 `
 
+// Initial load of documents into the documents-list component
 const documentList = document.querySelector<HTMLButtonElement>('#docList');
-console.log('Fetched documents:', documents);
 documentList!.setAttribute('documents', JSON.stringify(documents));
 
+// Initial setup of the notification center
+const notificationCenter = document.querySelector<HTMLDivElement>('notification-center');
+const ws = getNotificationsChannel();
+
+ws.onmessage = (event: MessageEvent) => {
+    console.log('New notification received:', event.data);
+    if (notificationCenter) {
+        const notificationEvent = new CustomEvent('new-notification', { detail: event.data });
+        notificationCenter.dispatchEvent(notificationEvent);
+    }
+}
+ws.onerror = (error) => {
+    console.error('WebSocket error:', error);
+};
 setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
