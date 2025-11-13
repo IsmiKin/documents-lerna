@@ -1,3 +1,5 @@
+export type DocumentResourceList = DocumentResource[];
+
 export interface DocumentResource {
   Attachments: string[]
   Contributors: Contributor[]

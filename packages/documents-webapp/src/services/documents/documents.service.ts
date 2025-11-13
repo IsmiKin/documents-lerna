@@ -1,9 +1,10 @@
 
-import type { ServiceConfig } from '../types/services';
+import type { ServiceConfig } from '@workspace/shared-lib/types/Services';
+import { fetchDocuments } from '@workspace/shared-lib/services/documents';
 
 const defaultConfig: ServiceConfig = {
-    apiUrl: 'localhost',
-    apiPort: '9090',
+    apiUrl: import.meta.env.VITE_API_URL || 'localhost',
+    apiPort: import.meta.env.VITE_API_PORT || '9090',
 };
 
 export const getDocuments = async (): Promise<any> => {
@@ -15,7 +16,8 @@ export const getDocuments = async (): Promise<any> => {
         throw error;
     } finally {
         if(!documents.length) {
-            console.warn('No documents found.');
+            console.warn('No documents found from the server.');
+            console.info('Fetching documents from local storage.');
             documents = localStorage.getItem('documents') 
                 ? JSON.parse(localStorage.getItem('documents')!) 
                 : [];
@@ -24,19 +26,4 @@ export const getDocuments = async (): Promise<any> => {
         return documents;
         console.info('Fetch documents attempt finished.');
     }
-};
-
-export const initializeServiceConfig = (): void => {
-    // Placeholder for any future configuration initialization
-    console.info('Documents service configuration initialized.');
-}
-
-export const fetchDocuments = async (config: ServiceConfig): Promise<any> => {
-  const response = await fetch(
-    `http://${config.apiUrl}:${config.apiPort}/documents`,
-  );
-
-  const data : any = await response.json();
-
-  return data;
 };

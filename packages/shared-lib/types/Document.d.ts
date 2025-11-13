@@ -1,10 +1,11 @@
+export type DocumentResourceList = DocumentResource[];
 export interface DocumentResource {
     Attachments: string[];
     Contributors: Contributor[];
-    CreatedAt: string;
+    CreatedAt: Date;
     ID: string;
     Title: string;
-    UpdatedAt: string;
+    UpdatedAt: Date;
     Version: string;
 }
 export interface Contributor {
