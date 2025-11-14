@@ -35,7 +35,7 @@ const notificationCenter = document.querySelector<HTMLDivElement>('#notification
 const ws = getNotificationsChannel();
 
 ws.onmessage = (event: MessageEvent) => {
-    console.log('New notification received:', event.data);
+    console.info('New notification received:', event.data);
     const currentNotificationsCardinal = getCurrentNotificationsCardinal();
     const newCardinal = currentNotificationsCardinal + 1;
     setCurrentNotificationsCardinal(newCardinal);    
