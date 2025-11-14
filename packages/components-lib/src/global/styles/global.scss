@@ -8,6 +8,7 @@ $fontFamily: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, A
 
 :root {
   font-family: $fontFamily;
+
   .fade-in {
     opacity: 1;
     animation-name: fadeInOpacity;

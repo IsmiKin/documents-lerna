@@ -14,11 +14,11 @@
         position: relative;
         font-size: 28px;
         line-height: 1;
-        margin-right: 15px;
+        margin: 24px 16px 0 0;
 
         &__BadgeCount {
           position: relative;
-          top: -5px;
+          top: -40px;
           right: -10px;
 
           background-color: $appPrimaryColor;
@@ -38,6 +38,7 @@
     }
 
     &__Message {
+      margin-left: 5px;
       font-size: 17px;
       color: $appGroundText;
       font-weight: 600;

@@ -38,7 +38,6 @@ export class NotificationCenter {
               <span class="NotificationCenter__Message">New document added</span>
           </div>
         ) : null}
-        <slot></slot>
       </Host>
     );
   }
