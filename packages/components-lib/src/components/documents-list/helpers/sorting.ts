@@ -1,4 +1,4 @@
-import type { DocumentItem } from '../types/document';
+import type { DocumentItem } from '../../../types/document';
 import { SortBy } from '../constants';
 import { versioningComparisonFn, regularComparisonFn } from '../../../utils/utils';
 

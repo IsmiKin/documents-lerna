@@ -1,4 +1,4 @@
-import type { DocumentList } from '../types/document';
+import type { DocumentList } from '../../../types/document';
 
 /**
  * @function parseDocuments

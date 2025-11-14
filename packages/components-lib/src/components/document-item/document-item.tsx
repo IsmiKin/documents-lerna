@@ -1,24 +1,24 @@
-import { Component, Host, h } from '@stencil/core';
+import { Component, Host, h, Prop } from '@stencil/core';
+import { DocumentItem } from '../../types/document.ts';
 
 @Component({
   tag: 'document-item',
   styleUrl: 'document-item.scss',
   shadow: true,
 })
-export class DocumentItem {
+export class DocumentItemComponent {
   /**
    * Documents item to display
    */
-  @Prop() document: Document = null;
+  @Prop() documentProp: DocumentItem;
 
-  /**
-   * Inner state of document
-   */
-
-  render() {
+  render(): HTMLElement {
     return (
       <Host>
-        <li key={document.ID}>{document.Title} | {document.Version} | {document.CreatedAt.toISOString()}</li>
+        <div key={this.documentProp.ID} class="DocumentItem">
+
+          {this.documentProp.Title} | {this.documentProp.Version} | {this.documentProp.CreatedAt}
+        </div>
       </Host>
     );
   }

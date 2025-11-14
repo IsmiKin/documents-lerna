@@ -1,3 +1,11 @@
+$cardBackgroundColor: #FFFFFF;
+
 :host {
-  display: block;
+  .DocumentItem {
+    background-color: $cardBackgroundColor;
+    border-radius: $cardRadius;
+    box-shadow: $boxShadow;
+    margin-bottom: 20px;
+    padding: 20px;
+  }
 }

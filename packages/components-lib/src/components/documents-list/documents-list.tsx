@@ -2,7 +2,7 @@ import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
 import { getComparisonFn } from './helpers/sorting';
 import { parseDocuments } from './helpers/documents';
 import { SortBy } from './constants';
-import type { DocumentList } from './types/document';
+import type { DocumentList } from '../../types/document';
 
 const DEFAULT_SORT_BY = SortBy.Title;
 
@@ -60,11 +60,11 @@ export class DocumentsList {
             <option value={SortBy.CreatedAt}>Created At</option>
           </select>
         </div>
-        <ul>
+        <div>
           {this.currentDocuments.map(doc => (
-            <document-item document={doc}></document-item>
+            <document-item documentProp={doc}></document-item>
           ))}
-        </ul>
+        </div>
       </Host>
     );
   }

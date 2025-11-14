@@ -5,7 +5,15 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { DocumentItem } from "./types/document";
+export { DocumentItem } from "./types/document";
 export namespace Components {
+    interface DocumentItem {
+        /**
+          * Documents item to display
+         */
+        "documentProp": DocumentItem;
+    }
     interface DocumentsList {
         /**
           * Documents to display in the list
@@ -22,6 +30,12 @@ export namespace Components {
     }
 }
 declare global {
+    interface HTMLDocumentItemElement extends Components.DocumentItem, HTMLStencilElement {
+    }
+    var HTMLDocumentItemElement: {
+        prototype: HTMLDocumentItemElement;
+        new (): HTMLDocumentItemElement;
+    };
     interface HTMLDocumentsListElement extends Components.DocumentsList, HTMLStencilElement {
     }
     var HTMLDocumentsListElement: {
@@ -35,11 +49,18 @@ declare global {
         new (): HTMLNotificationCenterElement;
     };
     interface HTMLElementTagNameMap {
+        "document-item": HTMLDocumentItemElement;
         "documents-list": HTMLDocumentsListElement;
         "notification-center": HTMLNotificationCenterElement;
     }
 }
 declare namespace LocalJSX {
+    interface DocumentItem {
+        /**
+          * Documents item to display
+         */
+        "documentProp"?: DocumentItem;
+    }
     interface DocumentsList {
         /**
           * Documents to display in the list
@@ -55,6 +76,7 @@ declare namespace LocalJSX {
         "notificationsCardinal"?: string;
     }
     interface IntrinsicElements {
+        "document-item": DocumentItem;
         "documents-list": DocumentsList;
         "notification-center": NotificationCenter;
     }
@@ -63,6 +85,7 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "document-item": LocalJSX.DocumentItem & JSXBase.HTMLAttributes<HTMLDocumentItemElement>;
             "documents-list": LocalJSX.DocumentsList & JSXBase.HTMLAttributes<HTMLDocumentsListElement>;
             "notification-center": LocalJSX.NotificationCenter & JSXBase.HTMLAttributes<HTMLNotificationCenterElement>;
         }
