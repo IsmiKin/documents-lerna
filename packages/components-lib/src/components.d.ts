@@ -13,20 +13,6 @@ export namespace Components {
          */
         "documents": string;
     }
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
-    }
     interface NotificationCenter {
         /**
           * Number of notifications to display
@@ -42,12 +28,6 @@ declare global {
         prototype: HTMLDocumentsListElement;
         new (): HTMLDocumentsListElement;
     };
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
-    }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
-    };
     interface HTMLNotificationCenterElement extends Components.NotificationCenter, HTMLStencilElement {
     }
     var HTMLNotificationCenterElement: {
@@ -56,7 +36,6 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "documents-list": HTMLDocumentsListElement;
-        "my-component": HTMLMyComponentElement;
         "notification-center": HTMLNotificationCenterElement;
     }
 }
@@ -68,20 +47,6 @@ declare namespace LocalJSX {
          */
         "documents"?: string;
     }
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
-    }
     interface NotificationCenter {
         /**
           * Number of notifications to display
@@ -91,7 +56,6 @@ declare namespace LocalJSX {
     }
     interface IntrinsicElements {
         "documents-list": DocumentsList;
-        "my-component": MyComponent;
         "notification-center": NotificationCenter;
     }
 }
@@ -100,7 +64,6 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             "documents-list": LocalJSX.DocumentsList & JSXBase.HTMLAttributes<HTMLDocumentsListElement>;
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
             "notification-center": LocalJSX.NotificationCenter & JSXBase.HTMLAttributes<HTMLNotificationCenterElement>;
         }
     }
