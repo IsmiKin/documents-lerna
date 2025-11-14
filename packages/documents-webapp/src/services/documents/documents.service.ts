@@ -1,8 +1,9 @@
 
 import { fetchDocuments } from '@workspace/shared-lib/services/documents';
+import type { DocumentResourceList } from '@workspace/shared-lib/types/Document';
 import { defaultConfig } from '../constants/config';
 
-export const getDocuments = async (): Promise<any> => {
+export const getDocuments = async (): Promise<DocumentResourceList> => {
     let documents = [];
     try {
         documents = await fetchDocuments(defaultConfig);        
