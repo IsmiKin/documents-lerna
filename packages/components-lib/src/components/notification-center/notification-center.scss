@@ -1,0 +1,47 @@
+:host {
+
+  .NotificationCenter {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background-color: $appGroundLightBackgroundColor;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      height: 35px;
+
+
+      &__IconWrapper {
+        position: relative;
+        font-size: 28px;
+        line-height: 1;
+        margin-right: 15px;
+
+        &__BadgeCount {
+          position: relative;
+          top: -5px;
+          right: -10px;
+
+          background-color: $appPrimaryColor;
+          color: white;
+          font-size: 12px;
+          font-weight: bold;
+
+          border-radius: 50%;
+          min-width: 18px;
+          height: 18px;
+
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 1px;
+        }
+    }
+
+    &__Message {
+      font-size: 17px;
+      color: $appGroundText;
+      font-weight: 600;
+    }
+  }
+
+}

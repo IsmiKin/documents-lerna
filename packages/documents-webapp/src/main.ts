@@ -7,7 +7,7 @@ const documents = await getDocuments();
 console.log('Fetched documents:', documents);
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <div>
+  <div class="AppContainer">
     <header role="toolbar">
         <notification-center id="notification-center"></notification-center>
     </header>

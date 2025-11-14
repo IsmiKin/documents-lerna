@@ -8,7 +8,7 @@
       border: none;
       /* needed for Firefox: */
       overflow:hidden;
-      color: #5088EF;
-      background-color: #EDEFF3;
+      color: $appPrimaryColor;
+      background-color: $appGroundBackgroundColor;
   }
 }

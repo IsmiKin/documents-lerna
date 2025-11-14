@@ -60,7 +60,7 @@ const parseDocumentsHelper = (documentsStr: string): DocumentList => {
 
 @Component({
   tag: 'documents-list',
-  styleUrl: 'documents-list.css',
+  styleUrl: 'documents-list.scss',
   shadow: true,
 })
 export class DocumentsList {

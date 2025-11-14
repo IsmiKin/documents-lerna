@@ -1,7 +1,13 @@
 import { Config } from '@stencil/core';
+import { sass } from '@stencil/sass';
 
 export const config: Config = {
   namespace: 'components-lib',
+  plugins: [
+    sass({
+      injectGlobalPaths: ['src/global/styles/global.scss'],
+    })
+  ],
   outputTargets: [
     {
       type: 'dist',
@@ -23,4 +29,5 @@ export const config: Config = {
   testing: {
     browserHeadless: "shell",
   },
+  globalStyle: 'src/global/styles/global.scss',
 };

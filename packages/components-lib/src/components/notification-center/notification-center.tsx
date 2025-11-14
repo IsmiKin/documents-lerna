@@ -2,7 +2,7 @@ import { Component, Prop, Host, h, State, Watch } from '@stencil/core';
 
 @Component({
   tag: 'notification-center',
-  styleUrl: 'notification-center.css',
+  styleUrl: 'notification-center.scss',
   shadow: true,
 })
 export class NotificationCenter {
@@ -11,6 +11,9 @@ export class NotificationCenter {
    */
   @Prop({ attribute: 'notificationsCardinal' }) notificationsCardinal: string = '0';
 
+   /**
+   * Internal state for the number of notifications to display
+   */
   @State() private currentCardinal: number = 0;
 
   componentWillLoad() {
@@ -25,10 +28,14 @@ export class NotificationCenter {
   render() {
     return (
       <Host>
-        NOTIFICATION CENTER {this.currentCardinal}
         {this.currentCardinal > 0 ? (
-          <div class="NotificationCenter">
-            {this.currentCardinal}
+          <div class="NotificationCenter fade-in">
+              <div class="NotificationCenter__IconWrapper">🔔
+                  <span class="NotificationCenter__IconWrapper__BadgeCount">
+                    {this.currentCardinal}
+                  </span>
+              </div>
+              <span class="NotificationCenter__Message">New document added</span>
           </div>
         ) : null}
         <slot></slot>
