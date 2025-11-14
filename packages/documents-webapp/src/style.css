@@ -1,4 +1,9 @@
+html, body {
+  width: 100%;
+}
+
 :root {
+  width: 100%;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   line-height: 1.5;
   font-weight: 400;
@@ -22,6 +27,7 @@ a:hover {
 }
 
 body {
+  width: 100%;
   background-color: #EDEFF3;
   margin: 0;
   display: flex;
@@ -34,10 +40,8 @@ h1 {
   line-height: 1.1;
 }
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+#app {  
+  padding: 0 20% 0 20%;  
 }
 
 @media (prefers-color-scheme: light) {

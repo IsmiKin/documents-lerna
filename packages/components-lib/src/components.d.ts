@@ -5,14 +5,14 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { DocumentItem } from "./types/document";
-export { DocumentItem } from "./types/document";
+import { DocumentItem as DocumentItemType } from "./types/document";
+export { DocumentItem as DocumentItemType } from "./types/document";
 export namespace Components {
     interface DocumentItem {
         /**
           * Documents item to display
          */
-        "documentProp": DocumentItem;
+        "documentProp": DocumentItemType;
     }
     interface DocumentsList {
         /**
@@ -59,7 +59,7 @@ declare namespace LocalJSX {
         /**
           * Documents item to display
          */
-        "documentProp"?: DocumentItem;
+        "documentProp"?: DocumentItemType;
     }
     interface DocumentsList {
         /**

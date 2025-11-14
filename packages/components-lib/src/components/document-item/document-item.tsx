@@ -1,23 +1,33 @@
 import { Component, Host, h, Prop } from '@stencil/core';
-import { DocumentItem } from '../../types/document.ts';
+import type { Contributor } from '@workspace/shared-lib/types/Document'
+import type { DocumentItem as DocumentItemType } from '../../types/document.ts';
 
 @Component({
   tag: 'document-item',
   styleUrl: 'document-item.scss',
   shadow: true,
 })
-export class DocumentItemComponent {
+export class DocumentItem {
   /**
    * Documents item to display
    */
-  @Prop() documentProp: DocumentItem;
+  @Prop() documentProp: DocumentItemType;
 
   render(): HTMLElement {
     return (
       <Host>
         <div key={this.documentProp.ID} class="DocumentItem">
-
-          {this.documentProp.Title} | {this.documentProp.Version} | {this.documentProp.CreatedAt}
+          <span class="DocumentItem__Title">
+            {this.documentProp.Title}
+          </span>
+          <span class="DocumentItem__Version">
+            {this.documentProp.Version}
+          </span>
+          <span>
+            {this.documentProp.Contributors.map((contributor: Contributor) => (
+              <span key={contributor.Name}>{contributor.Name}</span>
+            ))}
+          </span>
         </div>
       </Host>
     );

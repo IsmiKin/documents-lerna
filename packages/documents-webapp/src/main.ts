@@ -1,4 +1,5 @@
-import './style.css'
+import './style.css';
+import './layout/basic.css';
 import type { DocumentResourceList } from '@workspace/shared-lib/types/Document';
 import { setupCounter } from './counter.ts'
 import { getDocuments } from './services/documents/documents.service.ts';

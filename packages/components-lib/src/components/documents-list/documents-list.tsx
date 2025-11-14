@@ -2,7 +2,7 @@ import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
 import { getComparisonFn } from './helpers/sorting';
 import { parseDocuments } from './helpers/documents';
 import { SortBy } from './constants';
-import type { DocumentList } from '../../types/document';
+import type { DocumentItem, DocumentList } from '../../types/document';
 
 const DEFAULT_SORT_BY = SortBy.Title;
 
@@ -46,7 +46,7 @@ export class DocumentsList {
     return (
       <Host>
         <h2>Documents</h2>
-        <div role="toolbar">
+        <div role="toolbar" class="DocumentList__Options">
           Sort by:
           <select
             onChange={(event) => {
@@ -60,9 +60,9 @@ export class DocumentsList {
             <option value={SortBy.CreatedAt}>Created At</option>
           </select>
         </div>
-        <div>
+        <div class="DocumentList__Documents">
           {this.currentDocuments.map(doc => (
-            <document-item documentProp={doc}></document-item>
+            <document-item documentProp={doc as DocumentItem}></document-item>
           ))}
         </div>
       </Host>

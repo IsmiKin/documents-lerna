@@ -9,6 +9,8 @@ import type { DocumentList } from '../../../types/document';
 export const parseDocuments = (documentsStr: string): DocumentList => {
   try {
     const parsedDocument = JSON.parse(documentsStr) as DocumentList;
+    console.log('parsedDocument', parsedDocument);
+    console.log('documentsStr', documentsStr);
     parsedDocument.forEach(doc => doc.CreatedAt = new Date(doc.CreatedAt));
     return parsedDocument;
   } catch (error) {

@@ -2,10 +2,13 @@ $cardBackgroundColor: #FFFFFF;
 
 :host {
   .DocumentItem {
+    display: flex;
+    flex-direction: column;
     background-color: $cardBackgroundColor;
     border-radius: $cardRadius;
     box-shadow: $boxShadow;
     margin-bottom: 20px;
-    padding: 20px;
+    padding: 20%;
+    // flex-basis: 33%;
   }
 }

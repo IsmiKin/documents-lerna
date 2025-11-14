@@ -1,14 +1,24 @@
 :host {
-  display: block;
+  .DocumentList {
+    max-width: 900px;
+    &__Options {
+      select {
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          border: none;
+          /* needed for Firefox: */
+          overflow:hidden;
+          color: $appPrimaryColor;
+          background-color: $appGroundBackgroundColor;
+      }
+    }
 
-  select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      border: none;
-      /* needed for Firefox: */
-      overflow:hidden;
-      color: $appPrimaryColor;
-      background-color: $appGroundBackgroundColor;
+    &__Documents {
+      display: flex;
+      flex: 1 1 0;
+    }
   }
+
+
 }
