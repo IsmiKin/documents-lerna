@@ -62,7 +62,7 @@ export class DocumentsList {
         </div>
         <ul>
           {this.currentDocuments.map(doc => (
-            <li key={doc.ID}>{doc.Title} | {doc.Version} | {doc.CreatedAt.toISOString()}</li>
+            <document-item document={doc}></document-item>
           ))}
         </ul>
       </Host>
