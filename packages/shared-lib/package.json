@@ -3,5 +3,14 @@
   "version": "1.0.0",
   "description": "library to share logic and types between projects",
   "main": "index.js",
-  "license": "MIT"
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf ./dist"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5",
+    "@types/node": "^22.13.5"
+  }
 }
+

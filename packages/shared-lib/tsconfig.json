@@ -9,9 +9,7 @@
     "declaration": true,
 
     /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "moduleResolution": "node",
     "moduleDetection": "force",
     "noEmit": false,
     "emitDeclarationOnly": true,
@@ -20,10 +18,13 @@
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
   },
-  "include": ["types/**/*.d.ts", "types/**/*.ts"],
+  "include": [
+    "constants",
+    "types",
+    "utils",
+    "index.ts"
+],
   "exclude": ["node_modules", "dist"]
 }

@@ -50,7 +50,8 @@
     "jest": "^29.7.0",
     "jest-cli": "^29.7.0",
     "nodemon": "^3.1.11",
-    "puppeteer": "^24.3.0"
+    "puppeteer": "^24.3.0",
+    "rollup-plugin-typescript": "^1.0.1"
   },
   "license": "MIT"
 }
