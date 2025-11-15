@@ -61,9 +61,16 @@ export class DocumentsList {
           </select>
         </div>
         <div class="DocumentList__Documents">
-          {this.currentDocuments.map(doc => (
-            <document-item documentProp={doc as DocumentItem}></document-item>
-          ))}
+          <div class="DocumentList__Documents__Header">
+            <span class="DocumentList__Documents__Header__Name">Name</span>
+            <span class="DocumentList__Documents__Header__Contributors">Contributors</span>
+            <span class="DocumentList__Documents__Header__Attachments">Attachments</span>
+          </div>
+          <div class="DocumentList__Documents__Items">
+            {this.currentDocuments.map(doc => (
+              <document-item documentProp={doc as DocumentItem}></document-item>
+            ))}
+          </div>
         </div>
       </Host>
     );
