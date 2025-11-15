@@ -37,6 +37,23 @@
       &__Items {
         display: flex;
         flex-direction: column;
+        row-gap: 20px;
+
+        @media screen and (min-width: 768px) {
+          &--grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            row-gap: 12px;
+          }
+
+          &--list {
+            display: flex;
+            flex-direction: column;
+          }
+        }
+
+
       }
     }
   }
