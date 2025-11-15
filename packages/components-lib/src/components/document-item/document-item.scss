@@ -2,27 +2,24 @@ $cardBackgroundColor: #FFFFFF;
 
 :host {
   .DocumentItem {
-    // display: flex;
-    // flex-direction: column;
     background-color: $cardBackgroundColor;
     border-radius: $cardRadius;
     box-shadow: $boxShadow;
     margin-bottom: 20px;
-    // padding: 20%;
-    // flex-basis: 33%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
     padding: 16px;
+
     @media screen and (min-width: 768px) {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      flex-direction: row;
+      padding: 20px;
     }
+
     &__Container1 {
       background-color: blue;
 
       @media screen and (min-width: 768px) {
-        grid-column: span 4 / span 4;
+        flex: 44% 1 0;
       }
 
 
@@ -38,7 +35,7 @@ $cardBackgroundColor: #FFFFFF;
     &__Container2 {
       background-color: red;
       @media screen and (min-width: 768px) {
-        grid-column: span 4 / span 4;
+        flex: 28% 1 0;
       }
 
       &__Contributors {
@@ -50,7 +47,7 @@ $cardBackgroundColor: #FFFFFF;
 
       background-color: green;
       @media screen and (min-width: 768px) {
-        grid-column: span 4 / span 4;
+        flex: 28% 1 0;
       }
       &__Attachments {
 
