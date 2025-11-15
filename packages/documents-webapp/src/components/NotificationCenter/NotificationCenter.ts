@@ -9,7 +9,6 @@ import { getCurrentNotificationsCardinal, getNotificationsChannel, setCurrentNot
 export const setupNotificationCenter = (nodeContainer: HTMLDivElement): void => {     
     setCurrentNotificationsCardinal(0);    
     const ws = getNotificationsChannel();
-    debugger;
     ws.onmessage = (event: MessageEvent) => {
         console.info('New notification received:', event.data);
         const currentNotificationsCardinal = getCurrentNotificationsCardinal();

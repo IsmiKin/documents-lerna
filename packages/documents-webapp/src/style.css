@@ -41,7 +41,20 @@ h1 {
 }
 
 #app {  
-  padding: 0 20% 0 20%;  
+  /* padding: 0 20% 0 20%;   */
+  padding-right: 16px;
+  padding-left: 16px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  @media (min-width: 768px) {
+    padding-right: 16px;
+    padding-left: 16px;
+    max-width: 996px;
+    /* 996px de ancho en la captura de pantalla */
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 @media (prefers-color-scheme: light) {
