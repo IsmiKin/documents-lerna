@@ -17,16 +17,25 @@ export class DocumentItem {
     return (
       <Host>
         <div key={this.documentProp.ID} class="DocumentItem">
-          <span class="DocumentItem__Title">
-            {this.documentProp.Title}
+          <span class="DocumentItem__Container1">
+            <span class="DocumentItem__Container1__Title">
+              {this.documentProp.Title}
+            </span>
+            <span class="DocumentItem__Container1__Version">
+              {this.documentProp.Version}
+            </span>
           </span>
-          <span class="DocumentItem__Version">
-            {this.documentProp.Version}
+          <span class="DocumentItem__Container2">
+            <span class="DocumentItem__Container2__Contributors">
+              {this.documentProp.Contributors.map((contributor: Contributor) => (
+                <span key={contributor.Name}>{contributor.Name}</span>
+              ))}
+            </span>
           </span>
-          <span>
-            {this.documentProp.Contributors.map((contributor: Contributor) => (
-              <span key={contributor.Name}>{contributor.Name}</span>
-            ))}
+          <span class="DocumentItem__Container3">
+            <span class="DocumentItem__Container3__Attachments">
+              Pika<br/>Pika<br/>Pika<br/>
+            </span>
           </span>
         </div>
       </Host>
