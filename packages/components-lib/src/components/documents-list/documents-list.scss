@@ -2,22 +2,41 @@
   .DocumentList {
     max-width: 900px;
     &__Options {
-      &__Label {
-        margin-right: 8px;
-        font-size: 14px;
-      }
+      display: flex;
+      &__Sorting {
+        &__Label {
+          margin-right: 8px;
+          font-size: 14px;
+        }
 
-      &__Select {
-        color: $appPrimaryColor;
-        select {
-          color: $appPrimaryColor;
-          appearance: none;
-          -webkit-appearance: none;
-          -moz-appearance: none;
+        &__SortBy {
+          select {
+            color: $appPrimaryColor;
+            // appearance: none;
+            cursor: pointer;
+            // -webkit-appearance: none;
+            // -moz-appearance: none;
+            border: none;
+            /* needed for Firefox: */
+            overflow:hidden;
+            background-color: $appGroundBackgroundColor;
+          }
+        }
+      }
+      &__Layout {
+        margin-left: auto;
+        display: flex;
+        .ActionableButton {
+          &--active > em {
+            color: $appEnableButtonColor;
+          }
+          background: none;
+          color: inherit;
           border: none;
-          /* needed for Firefox: */
-          overflow:hidden;
-          background-color: $appGroundBackgroundColor;
+          padding: 0;
+          font: inherit;
+          cursor: pointer;
+          outline: inherit;
         }
       }
     }
@@ -25,8 +44,6 @@
     &__Documents {
       &__Header {
         display: flex;
-
-
         padding: 14px;
 
         @media screen and (min-width: 768px) {

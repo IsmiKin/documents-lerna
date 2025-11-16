@@ -13,6 +13,11 @@ export namespace Components {
           * Documents item to display
          */
         "documentProp": DocumentItemType;
+        /**
+          * Layout type
+          * @default 'list'
+         */
+        "layout": string;
     }
     interface DocumentsList {
         /**
@@ -60,6 +65,11 @@ declare namespace LocalJSX {
           * Documents item to display
          */
         "documentProp"?: DocumentItemType;
+        /**
+          * Layout type
+          * @default 'list'
+         */
+        "layout"?: string;
     }
     interface DocumentsList {
         /**

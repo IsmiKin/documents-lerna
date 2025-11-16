@@ -10,6 +10,7 @@
 | Property       | Attribute | Description               | Type                                                                                                                   | Default     |
 | -------------- | --------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
 | `documentProp` | --        | Documents item to display | `{ Attachments: string[]; Contributors: Contributor[]; CreatedAt: Date; ID: string; Title: string; Version: string; }` | `undefined` |
+| `layout`       | `layout`  | Layout type               | `string`                                                                                                               | `'list'`    |
 
 
 ## Dependencies

@@ -3,3 +3,8 @@ export enum SortBy {
   Version = 'Version',
   CreatedAt = 'CreatedAt',
 };
+
+export enum Layout {
+  Grid = 'Grid',
+  List = 'List',
+};

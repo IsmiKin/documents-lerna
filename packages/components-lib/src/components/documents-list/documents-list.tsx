@@ -1,16 +1,21 @@
 import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
 import { getComparisonFn } from './helpers/sorting';
 import { parseDocuments } from './helpers/documents';
-import { SortBy } from './constants';
+import { SortBy, Layout } from './constants';
 import type { DocumentItem, DocumentList } from '../../types/document';
 
 const DEFAULT_SORT_BY = SortBy.Title;
 
-const SELECT_SORT_OPTIONS = [
+const SELECT_SORT_OPTIONS : { value: SortBy; label: string }[] = [
   { value: SortBy.CreatedAt, label: 'Created At ...' },
   { value: SortBy.Title, label: 'Title ...' },
   { value: SortBy.Version, label: 'Version ...' },
-]
+];
+
+const SELECT_LAYOUT_OPTIONS : { value: Layout; icon: string }[] = [
+  { value: Layout.List, icon: 'view_list' },
+  { value: Layout.Grid, icon: 'view_module' },
+];
 
 @Component({
   tag: 'documents-list',
@@ -34,6 +39,16 @@ export class DocumentsList {
    */
   @State() sortBy: SortBy = DEFAULT_SORT_BY;
 
+  /**
+   * Inner state current layout type
+   */
+  @State() layout: Layout = Layout.List;
+
+  /**
+   * Inner state current layout type as string
+   */
+  @State() layoutString: string = '';
+
   componentWillLoad() {
     this.parseDocuments(this.documents);
     this.sortDocuments();
@@ -44,8 +59,12 @@ export class DocumentsList {
     this.currentDocuments = parseDocuments(newValue);
   }
 
-  sortDocuments() {
+  private sortDocuments() {
     this.currentDocuments.sort(getComparisonFn(this.sortBy));
+  }
+
+  private setLayoutString() {
+    this.layoutString = this.layout === Layout.Grid ? 'grid' : 'list';
   }
 
   render() {
@@ -53,32 +72,47 @@ export class DocumentsList {
       <Host>
         <h2>Documents</h2>
         <div role="toolbar" class="DocumentList__Options">
-          <span class="DocumentList__Options__Label">Sort by:</span>
-          <span class="DocumentList__Options__Select">
-            <select
-              onChange={(event) => {
-                const selectedSortBy = (event.target as HTMLSelectElement).value as SortBy;
-                this.sortBy = selectedSortBy;
-                this.sortDocuments();
-              }}
-              >
-              {SELECT_SORT_OPTIONS.map(option => (
-                <option value={option.value}>{option.label}</option>
-              ))}
-            </select>
-            &#8964;
-          </span>
-
+          <div class="DocumentList__Options__Sorting">
+            <span class="DocumentList__Options__Sorting__Label">Sort by:</span>
+            <span class="DocumentList__Options__Sorting__SortBy">
+              <select
+                class="DocumentList__Options__SortBy__Select"
+                onChange={(event) => {
+                  const selectedSortBy = (event.target as HTMLSelectElement).value as SortBy;
+                  this.sortBy = selectedSortBy;
+                  this.sortDocuments();
+                }}
+                >
+                {SELECT_SORT_OPTIONS.map(option => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </span>
+          </div>
+          <div class="DocumentList__Options__Layout">
+            {SELECT_LAYOUT_OPTIONS.map(option => (
+                  <button
+                    class={`ActionableButton ${this.layout === option.value ? 'ActionableButton--active' : ''}`}
+                    onClick={() => {
+                      this.layout = option.value;
+                      this.setLayoutString();
+                    }}
+                    aria-label={`Switch to ${option.value} layout`}
+                  >
+                    <em class="material-icons">{option.icon}</em>
+                  </button>
+                ))}
+          </div>
         </div>
         <div class="DocumentList__Documents">
-          <div class="DocumentList__Documents__Header DocumentList__Documents__Header--grid">
+          <div class={`DocumentList__Documents__Header DocumentList__Documents__Header--${this.layoutString}`}>
             <span class="DocumentList__Documents__Header__Name">Name</span>
             <span class="DocumentList__Documents__Header__Contributors">Contributors</span>
             <span class="DocumentList__Documents__Header__Attachments">Attachments</span>
           </div>
-          <div class="DocumentList__Documents__Items DocumentList__Documents__Items--grid">
+          <div class={`DocumentList__Documents__Items DocumentList__Documents__Items--${this.layoutString}`}>
             {this.currentDocuments.map(doc => (
-              <document-item documentProp={doc as DocumentItem}></document-item>
+              <document-item documentProp={doc as DocumentItem} layout={this.layoutString}></document-item>
             ))}
           </div>
         </div>
