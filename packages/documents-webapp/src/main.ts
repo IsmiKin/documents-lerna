@@ -1,7 +1,6 @@
 import './style.css';
 import './layout/basic.css';
 import type { DocumentResourceList } from '@workspace/shared-lib/types/Document';
-import { setupCounter } from './counter.ts'
 import { getDocuments } from './services/documents/documents.service.ts';
 import { getCurrentNotificationsCardinal, getNotificationsChannel, setCurrentNotificationsCardinal } from './services/notifications/notifications.service.ts';
 import { scaffoldLayout } from './layout/basic.ts';
