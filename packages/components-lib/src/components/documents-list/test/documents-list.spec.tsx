@@ -7,12 +7,8 @@ describe('documents-list', () => {
       components: [DocumentsList],
       html: `<documents-list></documents-list>`,
     });
-    expect(page.root).toEqualHtml(`
-      <documents-list>
-        <mock:shadow-root>
-          <slot></slot>
-        </mock:shadow-root>
-      </documents-list>
-    `);
+    expect(page.root.shadowRoot.querySelector('h2')).toBeTruthy();
+    expect(page.root.shadowRoot.querySelector('.DocumentList')).toBeTruthy();
+    expect(page.root.shadowRoot.querySelector('doc-form')).toBeTruthy();
   });
 });

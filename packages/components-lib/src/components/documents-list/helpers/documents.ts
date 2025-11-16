@@ -7,6 +7,9 @@ import type { DocumentList } from '../../../types/document';
  * @returns {DocumentList} - The parsed document list.
  */
 export const parseDocuments = (documentsStr: string): DocumentList => {
+  if (!documentsStr) {
+    return [];
+  }
   try {
     const parsedDocument = JSON.parse(documentsStr) as DocumentList;
     console.log('parsedDocument', parsedDocument);
