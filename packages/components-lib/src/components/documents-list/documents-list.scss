@@ -1,6 +1,10 @@
 :host {
   .DocumentList {
     max-width: 900px;
+
+    &--hidden {
+      display: none;
+    }
     &__Options {
       display: flex;
       &__Sorting {
@@ -26,18 +30,6 @@
       &__Layout {
         margin-left: auto;
         display: flex;
-        .ActionableButton {
-          &--active > em {
-            color: $appEnableButtonColor;
-          }
-          background: none;
-          color: inherit;
-          border: none;
-          padding: 0;
-          font: inherit;
-          cursor: pointer;
-          outline: inherit;
-        }
       }
     }
 
@@ -85,6 +77,15 @@
         }
 
 
+      }
+    }
+
+    &__DocumentForm {
+      display: none;
+      margin-bottom: 20px;
+
+      &--visible {
+        display: block;
       }
     }
   }

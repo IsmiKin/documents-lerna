@@ -7,10 +7,11 @@
 
 ## Properties
 
-| Property       | Attribute | Description               | Type                                                                                                                   | Default     |
-| -------------- | --------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `documentProp` | --        | Documents item to display | `{ Attachments: string[]; Contributors: Contributor[]; CreatedAt: Date; ID: string; Title: string; Version: string; }` | `undefined` |
-| `layout`       | `layout`  | Layout type               | `string`                                                                                                               | `'list'`    |
+| Property               | Attribute                | Description               | Type                                                                                                                   | Default     |
+| ---------------------- | ------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `documentItemCategory` | `document-item-category` | Documents item to display | `DocumentItemCategory.Document \| DocumentItemCategory.NewDocument`                                                    | `undefined` |
+| `documentProp`         | --                       | Documents item to display | `{ Attachments: string[]; Contributors: Contributor[]; CreatedAt: Date; ID: string; Title: string; Version: string; }` | `undefined` |
+| `layout`               | `layout`                 | Layout type               | `string`                                                                                                               | `'list'`    |
 
 
 ## Dependencies

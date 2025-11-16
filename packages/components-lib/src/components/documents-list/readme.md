@@ -16,11 +16,13 @@
 
 ### Depends on
 
+- [doc-form](../doc-form)
 - [document-item](../document-item)
 
 ### Graph
 ```mermaid
 graph TD;
+  documents-list --> doc-form
   documents-list --> document-item
   style documents-list fill:#f9f,stroke:#333,stroke-width:4px
 ```

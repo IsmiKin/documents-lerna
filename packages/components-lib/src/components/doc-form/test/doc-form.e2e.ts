@@ -1,0 +1,11 @@
+import { newE2EPage } from '@stencil/core/testing';
+
+describe('doc-form', () => {
+  it('renders', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<doc-form></doc-form>');
+
+    const element = await page.find('doc-form');
+    expect(element).toHaveClass('hydrated');
+  });
+});

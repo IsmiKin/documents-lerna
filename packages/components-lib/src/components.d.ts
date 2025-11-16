@@ -6,13 +6,21 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { DocumentItem as DocumentItemType } from "./types/document";
+import { DocumentItemCategory } from "./components/constants/DocumentItemCategory";
 export { DocumentItem as DocumentItemType } from "./types/document";
+export { DocumentItemCategory } from "./components/constants/DocumentItemCategory";
 export namespace Components {
+    interface DocForm {
+    }
     interface DocumentItem {
         /**
           * Documents item to display
          */
-        "documentProp": DocumentItemType;
+        "documentItemCategory": DocumentItemCategory;
+        /**
+          * Documents item to display
+         */
+        "documentProp"?: DocumentItemType;
         /**
           * Layout type
           * @default 'list'
@@ -35,6 +43,12 @@ export namespace Components {
     }
 }
 declare global {
+    interface HTMLDocFormElement extends Components.DocForm, HTMLStencilElement {
+    }
+    var HTMLDocFormElement: {
+        prototype: HTMLDocFormElement;
+        new (): HTMLDocFormElement;
+    };
     interface HTMLDocumentItemElement extends Components.DocumentItem, HTMLStencilElement {
     }
     var HTMLDocumentItemElement: {
@@ -54,13 +68,20 @@ declare global {
         new (): HTMLNotificationCenterElement;
     };
     interface HTMLElementTagNameMap {
+        "doc-form": HTMLDocFormElement;
         "document-item": HTMLDocumentItemElement;
         "documents-list": HTMLDocumentsListElement;
         "notification-center": HTMLNotificationCenterElement;
     }
 }
 declare namespace LocalJSX {
+    interface DocForm {
+    }
     interface DocumentItem {
+        /**
+          * Documents item to display
+         */
+        "documentItemCategory"?: DocumentItemCategory;
         /**
           * Documents item to display
          */
@@ -86,6 +107,7 @@ declare namespace LocalJSX {
         "notificationsCardinal"?: string;
     }
     interface IntrinsicElements {
+        "doc-form": DocForm;
         "document-item": DocumentItem;
         "documents-list": DocumentsList;
         "notification-center": NotificationCenter;
@@ -95,6 +117,7 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "doc-form": LocalJSX.DocForm & JSXBase.HTMLAttributes<HTMLDocFormElement>;
             "document-item": LocalJSX.DocumentItem & JSXBase.HTMLAttributes<HTMLDocumentItemElement>;
             "documents-list": LocalJSX.DocumentsList & JSXBase.HTMLAttributes<HTMLDocumentsListElement>;
             "notification-center": LocalJSX.NotificationCenter & JSXBase.HTMLAttributes<HTMLNotificationCenterElement>;

@@ -10,6 +10,28 @@ $cardBackgroundColor: #FFFFFF;
     padding: 16px;
     row-gap: 16px;
 
+    &--NewDocument {
+      background-color: $appGroundLightBackgroundColor;
+      color: $appPrimaryColor;
+      cursor: pointer;
+    }
+
+    &__NewDocument {
+      display: flex;
+      flex: 100% 1 0;
+      justify-content: center;
+      &--hidden {
+        display: none;
+      }
+    }
+
+    &__Document {
+      display: block;
+      &--hidden {
+        display: none;
+      }
+    }
+
     @media screen and (min-width: 768px) {
       &--grid {
         height: 100%;

@@ -2,6 +2,7 @@ import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
 import { getComparisonFn } from './helpers/sorting';
 import { parseDocuments } from './helpers/documents';
 import { SortBy, Layout } from './constants';
+import { DocumentItemCategory } from '../constants/DocumentItemCategory';
 import type { DocumentItem, DocumentList } from '../../types/document';
 
 const DEFAULT_SORT_BY = SortBy.Title;
@@ -67,20 +68,24 @@ export class DocumentsList {
     this.layoutString = this.layout === Layout.Grid ? 'grid' : 'list';
   }
 
+  @State() private isFormVisible: boolean = false;
+
   render() {
     return (
       <Host>
         <h2>Documents</h2>
-        <div role="toolbar" class="DocumentList__Options">
-          <div class="DocumentList__Options__Sorting">
-            <span class="DocumentList__Options__Sorting__Label">Sort by:</span>
-            <span class="DocumentList__Options__Sorting__SortBy">
-              <select
-                class="DocumentList__Options__SortBy__Select"
-                onChange={(event) => {
-                  const selectedSortBy = (event.target as HTMLSelectElement).value as SortBy;
-                  this.sortBy = selectedSortBy;
-                  this.sortDocuments();
+        <doc-form class={`DocumentList__DocumentForm DocumentList__DocumentForm--${this.isFormVisible ? 'visible' : 'hidden'}`}></doc-form>
+        <div class={`DocumentList DocumentList--${this.isFormVisible ? 'hidden' : ''}`}>
+          <div role="toolbar" class="DocumentList__Options">
+            <div class="DocumentList__Options__Sorting">
+              <span class="DocumentList__Options__Sorting__Label">Sort by:</span>
+              <span class="DocumentList__Options__Sorting__SortBy">
+                <select
+                  class="DocumentList__Options__SortBy__Select"
+                  onChange={(event) => {
+                    const selectedSortBy = (event.target as HTMLSelectElement).value as SortBy;
+                    this.sortBy = selectedSortBy;
+                    this.sortDocuments();
                 }}
                 >
                 {SELECT_SORT_OPTIONS.map(option => (
@@ -112,9 +117,11 @@ export class DocumentsList {
           </div>
           <div class={`DocumentList__Documents__Items DocumentList__Documents__Items--${this.layoutString}`}>
             {this.currentDocuments.map(doc => (
-              <document-item documentProp={doc as DocumentItem} layout={this.layoutString}></document-item>
+              <document-item documentItemCategory={DocumentItemCategory.Document} documentProp={doc as DocumentItem} layout={this.layoutString}></document-item>
             ))}
+            <document-item documentItemCategory={DocumentItemCategory.NewDocument} layout={this.layoutString}></document-item>
           </div>
+        </div>
         </div>
       </Host>
     );
