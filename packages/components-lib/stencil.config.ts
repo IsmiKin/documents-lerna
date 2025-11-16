@@ -8,6 +8,9 @@ export const config: Config = {
       injectGlobalPaths: ['src/global/styles/global.scss'],
     })
   ],
+  copy: [
+    { src: 'assets' }
+  ],
   outputTargets: [
     {
       type: 'dist',
