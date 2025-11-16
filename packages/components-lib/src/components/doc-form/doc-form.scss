@@ -1,0 +1,66 @@
+
+:host {
+  .DocFormContainer {
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px $appInkColor;
+    width: 100%;
+    max-width: 768px;
+  }
+  .DocForm {
+    &__Form {
+      &__Group {
+        margin: 15px 0;
+      }
+    }
+    &__SubmitButton {
+      width: 50%;
+      background-color: $appPrimaryColor;
+      color: $appGroundLightBackgroundColor;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      transition: background-color 0.2s ease;
+  }
+}
+
+
+label {
+    display: block;
+    font-size: 15px;
+    color: #606770;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid $appSecondaryColor;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: $appPrimaryColor;
+    box-shadow: 0 0 0 1px $appPrimaryColor;
+    outline: none;
+}
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+

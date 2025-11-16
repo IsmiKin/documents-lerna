@@ -1,29 +1,63 @@
 import { Component, Host, h } from '@stencil/core';
+import { splitterTextArea } from '../../utils/utils';
+import { regexPatternSemVersion } from '../../constants/regexPatterns';
 
 @Component({
   tag: 'doc-form',
-  styleUrl: 'doc-form.sass',
+  styleUrl: 'doc-form.scss',
   shadow: true,
 })
 export class DocForm {
+
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const formData = new FormData(form);
+
+    const title = formData.get('Title') as string;
+    const version = formData.get('Version') as string;
+    const contributors = splitterTextArea(formData.get('contributors') as string);
+    const attachments = splitterTextArea(formData.get('attachments') as string);
+    // TODO: Missing some proper validation
+
+    console.log('Document Data:', {
+      title,
+      version,
+      contributors,
+      attachments,
+    });
+
+  }
   render() {
     return (
       <Host>
-        <form class="DocForm__Form">
-          <label class="DocForm__Label" htmlFor="title">Title:</label>
-          <input type="text" id="title" name="title" class="DocForm__Input" />
+        <div class="DocForm__FormContainer">
+          <form class="DocForm__Form" id="newDocForm" onSubmit={this.onSubmit}>
+              <div class="DocForm__Form__Group">
+                  <label htmlFor="Title">Title</label>
+                  <input type="text" id="Title" name="Title" placeholder="Title" required />
+              </div>
+              <div class="DocForm__Form__Group">
+                  <label htmlFor="Version">Version</label>
+                  <input type="text" id="Version" name="Version" placeholder="Version" pattern={regexPatternSemVersion.toString()} required />
+              </div>
 
-          <label class="DocForm__Label" htmlFor="version">Version:</label>
-          <input type="text" id="version" name="version" class="DocForm__Input" />
+              <div class="DocForm__Form__Group">
+                  <label htmlFor="contributors">Contributors</label>
+                  <textarea id="contributors" name="contributors" rows={3} placeholder="Add the contributors (one per line)"></textarea>
+              </div>
 
-          <label class="DocForm__Label" htmlFor="contributors">Contributors (comma separated):</label>
-          <input type="text" id="contributors" name="contributors" class="DocForm__Input" />
+              <div class="DocForm__Form__Group">
+                  <label htmlFor="attachments">Attachments</label>
+                  <textarea id="attachments" name="attachments" rows={3} placeholder="Add the attachments (one per line)"></textarea>
+              </div>
 
-          <label class="DocForm__Label" htmlFor="attachments">Attachments (comma separated):</label>
-          <input type="text" id="attachments" name="attachments" class="DocForm__Input" />
+              <button type="submit" class="DocForm__SubmitButton">
+                  Save document
+              </button>
 
-          <button type="submit" class="DocForm__SubmitButton">Submit</button>
-        </form>
+          </form>
+        </div>
       </Host>
     );
   }

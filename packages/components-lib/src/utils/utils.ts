@@ -38,3 +38,13 @@ export const regularComparisonFn = (firstElement: SortableTypes, secondElement: 
   if (firstElement > secondElement) return 1;
   return 0;
 }
+
+/** @function splitterTextArea
+ * Function to split a textarea input into an array of trimmed non-empty strings
+ * @name splitterTextArea
+ * @param {string} text - The textarea input text to split.
+ * @returns {string[]} - An array of trimmed non-empty strings.
+ */
+export const splitterTextArea = (text: string): string[] => {
+ return text.split('\n').map(c => c.trim()).filter(c => c);
+}
