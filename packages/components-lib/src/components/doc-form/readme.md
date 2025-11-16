@@ -5,6 +5,13 @@
 <!-- Auto Generated Below -->
 
 
+## Events
+
+| Event          | Description                 | Type               |
+| -------------- | --------------------------- | ------------------ |
+| `saveDocument` | /** Event emitter for click | `CustomEvent<any>` |
+
+
 ## Dependencies
 
 ### Used by

@@ -42,12 +42,27 @@ export namespace Components {
         "notificationsCardinal": string;
     }
 }
+export interface DocFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDocFormElement;
+}
 export interface DocumentItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDocumentItemElement;
 }
 declare global {
+    interface HTMLDocFormElementEventMap {
+        "saveDocument": any;
+    }
     interface HTMLDocFormElement extends Components.DocForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDocFormElementEventMap>(type: K, listener: (this: HTMLDocFormElement, ev: DocFormCustomEvent<HTMLDocFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDocFormElementEventMap>(type: K, listener: (this: HTMLDocFormElement, ev: DocFormCustomEvent<HTMLDocFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLDocFormElement: {
         prototype: HTMLDocFormElement;
@@ -91,6 +106,10 @@ declare global {
 }
 declare namespace LocalJSX {
     interface DocForm {
+        /**
+          * /** Event emitter for click
+         */
+        "onSaveDocument"?: (event: DocFormCustomEvent<any>) => void;
     }
     interface DocumentItem {
         /**

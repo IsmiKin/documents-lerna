@@ -1,4 +1,6 @@
-import { Component, Host, h } from '@stencil/core';
+import { Component, Host, h, Event, EventEmitter } from '@stencil/core';
+import type { Contributor } from '@workspace/shared-lib/types/Document';
+import { DocumentItem } from '../../types/document';
 import { splitterTextArea } from '../../utils/utils';
 import { regexPatternSemVersion } from '../../constants/regexPatterns';
 
@@ -8,6 +10,12 @@ import { regexPatternSemVersion } from '../../constants/regexPatterns';
   shadow: true,
 })
 export class DocForm {
+
+  /**    /**
+    * Event emitter for click
+    */
+  @Event() saveDocument: EventEmitter;
+
 
   onSubmit(event: Event): void {
     event.preventDefault();
@@ -20,19 +28,26 @@ export class DocForm {
     const attachments = splitterTextArea(formData.get('attachments') as string);
     // TODO: Missing some proper validation
 
+    const newDocument: Partial<DocumentItem> = {
+      Title:title,
+      Version: version,
+      Contributors: contributors.map(name => ({ Name: name } as Contributor)),
+      Attachments: attachments,
+    };
     console.log('Document Data:', {
       title,
       version,
       contributors,
       attachments,
     });
-
+    this.saveDocument.emit(newDocument);
   }
+
   render() {
     return (
       <Host>
         <div class="DocForm__FormContainer">
-          <form class="DocForm__Form" id="newDocForm" onSubmit={this.onSubmit}>
+          <form class="DocForm__Form" id="newDocForm" onSubmit={this.onSubmit.bind(this)}>
               <div class="DocForm__Form__Group">
                   <label htmlFor="Title">Title</label>
                   <input type="text" id="Title" name="Title" placeholder="Title" required />
