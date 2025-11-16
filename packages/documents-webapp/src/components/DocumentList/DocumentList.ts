@@ -8,7 +8,6 @@ import type { DocumentResourceList } from '@workspace/shared-lib/types/Document'
  * @param {documents} DocumentResourceList - The list of documents to display.  
  * @returns {void}
  */
-export const setupDocumentList = (nodeContainer: HTMLDivElement, documents: DocumentResourceList): void => {
-    const documentList = document.querySelector<HTMLButtonElement>('#docList');
-    documentList!.setAttribute('documents', JSON.stringify(documents));    
+export const setupDocumentList = (nodeContainer: HTMLDivElement, documents: DocumentResourceList): void => {    
+    nodeContainer!.setAttribute('documents', JSON.stringify(documents));
 }

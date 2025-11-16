@@ -1,7 +1,9 @@
 
 import { fetchDocuments } from '@workspace/shared-lib/services/documents';
 import type { DocumentResourceList } from '@workspace/shared-lib/types/Document';
-import { defaultConfig } from '../constants/config';
+import { enrichDocumentWithUUids } from '@workspace/shared-lib/helpers/documentHelpers';
+import { defaultConfig } from '../constants/config';
+
 
 /**
  * @function getDocuments
@@ -35,16 +37,19 @@ export const getDocuments = async (): Promise<DocumentResourceList> => {
  * @param {Partial<DocumentResourceList>} newDocument - The new document to save.
  * @returns {Promise<void>}
  */
-export const saveDocument = async (newDocument: Partial<DocumentResourceList>): Promise<void> => {
+export const saveDocument = async (newDocument: Partial<DocumentResource>): Promise<void> => {
+    let updatedDocuments: DocumentResourceList = [];
+    const newDocumentWithUuid = enrichDocumentWithUUids(newDocument);    
     try {
         const existingDocuments = localStorage.getItem('documents') 
             ? JSON.parse(localStorage.getItem('documents')!) 
             : [];
-        const updatedDocuments = [newDocument, ...existingDocuments];
+        updatedDocuments = [newDocumentWithUuid, ...existingDocuments];
         localStorage.setItem('documents', JSON.stringify(updatedDocuments));
         console.info('Document saved successfully.');
     } catch (error) {
         console.error('Error saving document:', error);
         throw error;
     }
+    return updatedDocuments;
 }

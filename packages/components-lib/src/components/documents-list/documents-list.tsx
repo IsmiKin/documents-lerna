@@ -1,4 +1,4 @@
-import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Host, Prop, State, EventEmitter, Event, Watch, h } from '@stencil/core';
 import { getComparisonFn } from './helpers/sorting';
 import { parseDocuments } from './helpers/documents';
 import { SortBy, Layout } from './constants';
