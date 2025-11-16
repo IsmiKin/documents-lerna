@@ -68,13 +68,29 @@ export class DocumentsList {
     this.layoutString = this.layout === Layout.Grid ? 'grid' : 'list';
   }
 
+  /**
+   * Inner state to display or hide the form
+   */
   @State() private isFormVisible: boolean = false;
+
+  /** * Event emitter to communicate handler parent to save document
+   * on localstorage/API and update the list
+   */
+  @Event() newDocument: EventEmitter;
 
   render() {
     return (
       <Host>
         <h2>Documents</h2>
-        <doc-form class={`DocumentList__DocumentForm DocumentList__DocumentForm--${this.isFormVisible ? 'visible' : 'hidden'}`}></doc-form>
+        <doc-form
+          class={`DocumentList__DocumentForm DocumentList__DocumentForm--${this.isFormVisible ? 'visible' : 'hidden'}`}
+          onSaveDocument={(event) => {
+            const newDoc = event.detail as DocumentItem;
+            this.newDocument.emit(newDoc);
+            this.isFormVisible = false;
+          }}
+          >
+          </doc-form>
         <div class={`DocumentList DocumentList--${this.isFormVisible ? 'hidden' : ''}`}>
           <div role="toolbar" class="DocumentList__Options">
             <div class="DocumentList__Options__Sorting">

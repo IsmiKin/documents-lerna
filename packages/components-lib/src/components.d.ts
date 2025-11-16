@@ -50,6 +50,10 @@ export interface DocumentItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLDocumentItemElement;
 }
+export interface DocumentsListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDocumentsListElement;
+}
 declare global {
     interface HTMLDocFormElementEventMap {
         "saveDocument": any;
@@ -85,7 +89,18 @@ declare global {
         prototype: HTMLDocumentItemElement;
         new (): HTMLDocumentItemElement;
     };
+    interface HTMLDocumentsListElementEventMap {
+        "newDocument": any;
+    }
     interface HTMLDocumentsListElement extends Components.DocumentsList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDocumentsListElementEventMap>(type: K, listener: (this: HTMLDocumentsListElement, ev: DocumentsListCustomEvent<HTMLDocumentsListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDocumentsListElementEventMap>(type: K, listener: (this: HTMLDocumentsListElement, ev: DocumentsListCustomEvent<HTMLDocumentsListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLDocumentsListElement: {
         prototype: HTMLDocumentsListElement;
@@ -136,6 +151,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "documents"?: string;
+        /**
+          * * Event emitter to communicate handler parent to save document on localstorage/API and update the list
+         */
+        "onNewDocument"?: (event: DocumentsListCustomEvent<any>) => void;
     }
     interface NotificationCenter {
         /**

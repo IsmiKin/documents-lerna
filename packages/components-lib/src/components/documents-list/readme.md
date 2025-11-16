@@ -12,6 +12,13 @@
 | `documents` | `documents` | Documents to display in the list | `string` | `''`    |
 
 
+## Events
+
+| Event         | Description                                                                                            | Type               |
+| ------------- | ------------------------------------------------------------------------------------------------------ | ------------------ |
+| `newDocument` | * Event emitter to communicate handler parent to save document on localstorage/API and update the list | `CustomEvent<any>` |
+
+
 ## Dependencies
 
 ### Depends on

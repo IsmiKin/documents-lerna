@@ -34,12 +34,6 @@ export class DocForm {
       Contributors: contributors.map(name => ({ Name: name } as Contributor)),
       Attachments: attachments,
     };
-    console.log('Document Data:', {
-      title,
-      version,
-      contributors,
-      attachments,
-    });
     this.saveDocument.emit(newDocument);
   }
 
