@@ -14,6 +14,13 @@
 | `layout`               | `layout`                 | Layout type               | `string`                                                                                                               | `'list'`    |
 
 
+## Events
+
+| Event         | Description             | Type               |
+| ------------- | ----------------------- | ------------------ |
+| `clickbutton` | Event emitter for click | `CustomEvent<any>` |
+
+
 ## Dependencies
 
 ### Used by

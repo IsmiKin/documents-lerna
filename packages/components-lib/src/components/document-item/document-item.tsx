@@ -1,4 +1,4 @@
-import { Component, Host, h, Prop, State, Watch } from '@stencil/core';
+import { Component, Host, h, Prop, Event, EventEmitter, State, Watch } from '@stencil/core';
 import type { Contributor } from '@workspace/shared-lib/types/Document'
 import type { DocumentItem as DocumentItemType } from '../../types/document';
 import { DocumentItemCategory } from '../constants/DocumentItemCategory';
@@ -34,6 +34,15 @@ export class DocumentItem {
 
   @State() layoutString: string = 'list';
 
+  /**
+  * Event emitter for click
+  */
+  @Event() clickbutton: EventEmitter;
+
+  onClick(event: Event): void {
+    this.clickbutton.emit(event);
+  }
+
   render(): HTMLElement {
     return (
       <Host>
@@ -44,10 +53,8 @@ export class DocumentItem {
           <span class={`DocumentItem__NewDocument DocumentItem__NewDocument${this.documentItemCategory === DocumentItemCategory.NewDocument ? '' : '--hidden'}`}>
             <button
                 class="ActionableButton"
-                onClick={() => {
-                  console.log('Add Document clicked');
-                }}
                 aria-label='Add Document'
+                onClick={event => this.onClick(event)}
               >
                 + Add Document
               </button>

@@ -119,7 +119,14 @@ export class DocumentsList {
             {this.currentDocuments.map(doc => (
               <document-item documentItemCategory={DocumentItemCategory.Document} documentProp={doc as DocumentItem} layout={this.layoutString}></document-item>
             ))}
-            <document-item documentItemCategory={DocumentItemCategory.NewDocument} layout={this.layoutString}></document-item>
+            <document-item
+              documentItemCategory={DocumentItemCategory.NewDocument}
+              layout={this.layoutString}
+              onClickbutton={() => {
+                this.isFormVisible = true;
+              }}
+              >
+              </document-item>
           </div>
         </div>
         </div>

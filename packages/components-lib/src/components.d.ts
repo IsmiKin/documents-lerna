@@ -42,6 +42,10 @@ export namespace Components {
         "notificationsCardinal": string;
     }
 }
+export interface DocumentItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLDocumentItemElement;
+}
 declare global {
     interface HTMLDocFormElement extends Components.DocForm, HTMLStencilElement {
     }
@@ -49,7 +53,18 @@ declare global {
         prototype: HTMLDocFormElement;
         new (): HTMLDocFormElement;
     };
+    interface HTMLDocumentItemElementEventMap {
+        "clickbutton": any;
+    }
     interface HTMLDocumentItemElement extends Components.DocumentItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLDocumentItemElementEventMap>(type: K, listener: (this: HTMLDocumentItemElement, ev: DocumentItemCustomEvent<HTMLDocumentItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLDocumentItemElementEventMap>(type: K, listener: (this: HTMLDocumentItemElement, ev: DocumentItemCustomEvent<HTMLDocumentItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLDocumentItemElement: {
         prototype: HTMLDocumentItemElement;
@@ -91,6 +106,10 @@ declare namespace LocalJSX {
           * @default 'list'
          */
         "layout"?: string;
+        /**
+          * Event emitter for click
+         */
+        "onClickbutton"?: (event: DocumentItemCustomEvent<any>) => void;
     }
     interface DocumentsList {
         /**
