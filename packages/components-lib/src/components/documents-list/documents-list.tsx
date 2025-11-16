@@ -6,6 +6,12 @@ import type { DocumentItem, DocumentList } from '../../types/document';
 
 const DEFAULT_SORT_BY = SortBy.Title;
 
+const SELECT_SORT_OPTIONS = [
+  { value: SortBy.CreatedAt, label: 'Created At ...' },
+  { value: SortBy.Title, label: 'Title ...' },
+  { value: SortBy.Version, label: 'Version ...' },
+]
+
 @Component({
   tag: 'documents-list',
   styleUrl: 'documents-list.scss',
@@ -47,18 +53,22 @@ export class DocumentsList {
       <Host>
         <h2>Documents</h2>
         <div role="toolbar" class="DocumentList__Options">
-          Sort by:
-          <select
-            onChange={(event) => {
-              const selectedSortBy = (event.target as HTMLSelectElement).value as SortBy;
-              this.sortBy = selectedSortBy;
-              this.sortDocuments();
-            }}
-          >
-            <option value={SortBy.Title}>Title</option>
-            <option value={SortBy.Version}>Version</option>
-            <option value={SortBy.CreatedAt}>Created At</option>
-          </select>
+          <span class="DocumentList__Options__Label">Sort by:</span>
+          <span class="DocumentList__Options__Select">
+            <select
+              onChange={(event) => {
+                const selectedSortBy = (event.target as HTMLSelectElement).value as SortBy;
+                this.sortBy = selectedSortBy;
+                this.sortDocuments();
+              }}
+              >
+              {SELECT_SORT_OPTIONS.map(option => (
+                <option value={option.value}>{option.label}</option>
+              ))}
+            </select>
+            &#8964;
+          </span>
+
         </div>
         <div class="DocumentList__Documents">
           <div class="DocumentList__Documents__Header">

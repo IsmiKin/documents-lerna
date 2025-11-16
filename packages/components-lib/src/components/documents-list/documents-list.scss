@@ -2,15 +2,23 @@
   .DocumentList {
     max-width: 900px;
     &__Options {
-      select {
+      &__Label {
+        margin-right: 8px;
+        font-size: 14px;
+      }
+
+      &__Select {
+        color: $appPrimaryColor;
+        select {
+          color: $appPrimaryColor;
           appearance: none;
           -webkit-appearance: none;
           -moz-appearance: none;
           border: none;
           /* needed for Firefox: */
           overflow:hidden;
-          color: $appPrimaryColor;
           background-color: $appGroundBackgroundColor;
+        }
       }
     }
 
