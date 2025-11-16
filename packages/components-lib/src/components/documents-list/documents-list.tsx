@@ -71,12 +71,12 @@ export class DocumentsList {
 
         </div>
         <div class="DocumentList__Documents">
-          <div class="DocumentList__Documents__Header">
+          <div class="DocumentList__Documents__Header DocumentList__Documents__Header--grid">
             <span class="DocumentList__Documents__Header__Name">Name</span>
             <span class="DocumentList__Documents__Header__Contributors">Contributors</span>
             <span class="DocumentList__Documents__Header__Attachments">Attachments</span>
           </div>
-          <div class="DocumentList__Documents__Items DocumentList__Documents__Items--list">
+          <div class="DocumentList__Documents__Items DocumentList__Documents__Items--grid">
             {this.currentDocuments.map(doc => (
               <document-item documentProp={doc as DocumentItem}></document-item>
             ))}

@@ -24,12 +24,17 @@
 
     &__Documents {
       &__Header {
-        margin-bottom: 20px;
         display: flex;
-        display: none;
-        padding: 20px;
-         @media screen and (min-width: 768px) {
+
+
+        padding: 14px;
+
+        @media screen and (min-width: 768px) {
           display: flex;
+        }
+
+        &--grid {
+          display: none;
         }
 
         &__Name {
@@ -53,6 +58,7 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
             row-gap: 12px;
+            margin: 14px 0;
           }
 
           &--list {
