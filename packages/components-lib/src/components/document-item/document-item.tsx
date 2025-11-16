@@ -19,7 +19,6 @@ export class DocumentItem {
         <div key={this.documentProp.ID} class="DocumentItem DocumentItem--list">
           <span class="DocumentItem__Container1 DocumentItem__Container1--list">
             <span class="DocumentItem__Container1__Title">
-              <span class="material-icons">search</span>
               {this.documentProp.Title}
             </span>
             <span class="DocumentItem__Container1__Version">

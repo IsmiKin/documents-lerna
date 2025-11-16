@@ -30,7 +30,8 @@ export class NotificationCenter {
       <Host>
         {this.currentCardinal > 0 ? (
           <div class="NotificationCenter fade-in">
-              <div class="NotificationCenter__IconWrapper">🔔
+              <div class="NotificationCenter__IconWrapper">
+                  <span class="NotificationCenter__IconWrapper__Icon material-icons">notifications</span>
                   <span class="NotificationCenter__IconWrapper__BadgeCount">
                     {this.currentCardinal}
                   </span>

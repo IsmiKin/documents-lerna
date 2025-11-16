@@ -1,7 +1,11 @@
 :host {
+  display: flex;
+  justify-content: center;
 
   .NotificationCenter {
       display: inline-flex;
+      margin-top: 10px;
+      margin-bottom: 52px;
       align-items: center;
       padding: 10px 20px;
       border-radius: 50px;
@@ -16,12 +20,17 @@
         line-height: 1;
         margin: 24px 16px 0 0;
 
+        &__Icon {
+          font-size: 30px;
+        }
+
         &__BadgeCount {
           position: relative;
           top: -40px;
-          right: -10px;
+          right: -12px;
 
           background-color: $appPrimaryColor;
+          box-shadow: 0 2px 1px $appGroundLightBackgroundColor;
           color: white;
           font-size: 12px;
           font-weight: bold;
