@@ -14,7 +14,11 @@ export const parseDocuments = (documentsStr: string): DocumentList => {
     const parsedDocument = JSON.parse(documentsStr) as DocumentList;
     console.log('parsedDocument', parsedDocument);
     console.log('documentsStr', documentsStr);
-    parsedDocument.forEach(doc => doc.CreatedAt = new Date(doc.CreatedAt));
+    parsedDocument.forEach(doc => {
+      if (doc.CreatedAt) {
+        doc.CreatedAt = new Date(doc.CreatedAt);
+      }
+    });
     return parsedDocument;
   } catch (error) {
     console.error('Failed to parse documents prop:', error);
