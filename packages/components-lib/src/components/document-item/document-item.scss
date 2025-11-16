@@ -12,7 +12,6 @@ $cardBackgroundColor: #FFFFFF;
 
     @media screen and (min-width: 768px) {
       &--grid {
-        // TODO: styles for grid layout
         height: 100%;
         box-sizing: border-box;
         text-align: center;
@@ -31,10 +30,6 @@ $cardBackgroundColor: #FFFFFF;
 
 
       @media screen and (min-width: 768px) {
-        &--grid {
-          // TODO: styles for grid layout
-        }
-
         &--list {
           flex: 44% 1 0;
         }
@@ -45,19 +40,12 @@ $cardBackgroundColor: #FFFFFF;
         font-size: 1.2em;
         font-weight: bold;
       }
-      &__Version {
-
-      }
     }
 
     &__Container2 {
 
 
       @media screen and (min-width: 768px) {
-        &--grid {
-          // TODO: styles for grid layout
-        }
-
         &--list {
           flex: 28% 1 0;
         }
@@ -74,10 +62,6 @@ $cardBackgroundColor: #FFFFFF;
       flex-direction: column;
 
       @media screen and (min-width: 768px) {
-        &--grid {
-          // TODO: styles for grid layout
-        }
-
         &--list {
           flex: 28% 1 0;
         }
