@@ -6,8 +6,14 @@
 * Shared-lib: It requires it to use the shared types with WebApp and some utils/services
 
 ```
+// Pre-requisites
+$ yarn install
+
 // In order to use it on the WebApp, you must build it first,
 $ yarn build
+
+// To run test
+$ yarn test
 ```
 
 This would generate a dist which the WebApp will consume directly (because we are not using any framework like React/Vue we can't instatiate them as a package).

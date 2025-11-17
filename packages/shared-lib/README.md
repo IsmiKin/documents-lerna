@@ -1,4 +1,4 @@
 
-Packages
+# SHARED LIB
 
-Required uuid package to generate unique IDs for Documents
+Shared library to share types, api calls and utils
