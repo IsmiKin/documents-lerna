@@ -58,6 +58,12 @@ $cardRadius: 8px;
     button > em {
       color: $appEnableButtonColor;
     }
+    &--active {
+      font-weight: bold;
+      em {
+        color: $appEnableButtonColor;
+      }
+    }
 }
 
 .fade-in {

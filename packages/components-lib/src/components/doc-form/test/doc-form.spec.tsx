@@ -66,8 +66,8 @@ describe('doc-form', () => {
     });
 
     const form = page.root.shadowRoot.querySelector('form');
-    const titleInput = form.querySelector('input[name="Title"]');
-    const versionInput = form.querySelector('input[name="Version"]');
+    const titleInput = form.querySelector('input[name="Title"]') as HTMLInputElement;
+    const versionInput = form.querySelector('input[name="Version"]') as HTMLInputElement;
 
     expect(titleInput.required).toBe(true);
     expect(versionInput.required).toBe(true);

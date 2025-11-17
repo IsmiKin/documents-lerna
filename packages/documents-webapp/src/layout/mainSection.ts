@@ -1,11 +1,10 @@
-import { saveDocument, getDocuments } from '../services/documents/documents.service.ts';
+import { saveDocument } from '../services/documents/documents.service.ts';
 import { setupDocumentList } from '../components/DocumentList/DocumentList.ts';
 
 const saveDocumentHandler = async (event: CustomEvent) => {
     const docListNode = document.getElementById('docList');
     const newDoc = event.detail;        
     const updatedDocuments = await saveDocument(newDoc);
-    debugger;
 
     setupDocumentList(docListNode, updatedDocuments);
 }

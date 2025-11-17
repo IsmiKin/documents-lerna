@@ -56,7 +56,7 @@ describe('document-item', () => {
       page.rootInstance.documentProp = mockDocument;
       page.rootInstance.layout = 'list';
       await page.waitForChanges();
-      
+
       expect(page.root.shadowRoot.textContent).toContain('Test Document');
       expect(page.root.shadowRoot.textContent).toContain('v1.0');
       expect(page.root.shadowRoot.textContent).toContain('Alice');
@@ -72,7 +72,7 @@ describe('document-item', () => {
       });
       page.rootInstance.documentProp = mockDocument;
       await page.waitForChanges();
-      
+
       expect(page.rootInstance.layoutString).toBe('list');
       page.root.layout = 'grid';
       await page.waitForChanges();
@@ -87,7 +87,7 @@ describe('document-item', () => {
       });
       const spy = jest.fn();
       page.root.addEventListener('clickbutton', spy);
-      const button = page.root.shadowRoot.querySelector('.ActionableButton');
+      const button = page.root.shadowRoot.querySelector('.ActionableButton') as HTMLButtonElement;
       button.click();
       expect(spy).toHaveBeenCalled();
     });

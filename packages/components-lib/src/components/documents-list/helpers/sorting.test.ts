@@ -10,16 +10,22 @@ jest.mock('../../../utils/utils', () => ({
 
 describe('getComparisonFn', () => {
     const docA: DocumentItem = {
-        Version: '1.0.0',
-        CreatedAt: '2024-01-01',
-        Title: 'Alpha',
-    } as DocumentItem;
+      Version: '1.0.0',
+      CreatedAt: '2024-01-01',
+      Title: 'Alpha',
+      Attachments: [],
+      Contributors: [],
+      ID: 'docA',
+    } as unknown as DocumentItem;
 
     const docB: DocumentItem = {
-        Version: '2.0.0',
-        CreatedAt: '2024-02-01',
-        Title: 'Beta',
-    } as DocumentItem;
+      Version: '2.0.0',
+      CreatedAt: '2024-02-01',
+      Title: 'Beta',
+      Attachments: [],
+      Contributors: [],
+      ID: 'docB',
+    } as unknown as DocumentItem;
 
     it('returns versioningComparisonFn for SortBy.Version', () => {
         const fn = getComparisonFn(SortBy.Version);
